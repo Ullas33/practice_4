@@ -1,0 +1,89 @@
+Git Conflict – Detailed Explanation
+A Git conflict occurs when Git cannot automatically merge changes from two branches because the same part of a file has been modified differently.
+
+For example:
+- You modify a file in your local branch.
+- Another developer modifies the same file in the remote branch.
+- When you try to merge or pull, Git may report a conflict.
+1. Why Does a Git Conflict Occur?
+Common situations:
+1. Two developers modify the same line in a file.
+2. One developer deletes a file while another modifies it.
+3. Two branches contain different changes in the same section.
+4. You modify a file locally and pull changes that modify the same lines.
+2. Example of a Git Conflict
+Suppose you have two branches:
+- main
+- dev
+In the main branch, someone writes:
+String name = "Ullas";
+In the dev branch, someone writes:
+String name = "Rahul";
+When you merge these branches, Git cannot decide which name should be kept.
+
+You may see:
+<<<<<<< HEAD
+String name = "Ullas";
+=======
+String name = "Rahul";
+>>>>>>> dev
+Meaning of these symbols
+Symbol	Meaning
+<<<<<<< HEAD	Your current branch's changes
+=======	Separates the two versions
+>>>>>>> dev	Changes coming from the dev branch
+3. How to Resolve a Git Conflict
+Follow these steps.
+
+Step 1: Check the conflict
+git status
+Example:
+Unmerged paths:
+both modified: index.java
+Step 2: Open the conflicted file
+nano index.java
+You might see:
+<<<<<<< HEAD
+String name = "Ullas";
+=======
+String name = "Rahul";
+>>>>>>> dev
+Step 3: Decide which changes to keep
+
+For example:
+String name = "Ullas";
+Remove the conflict markers and keep the required code.
+
+Step 4: Add the resolved file
+git add index.java
+Step 5: Complete the merge
+git commit -m "Resolved merge conflict"
+Your conflict is now resolved.
+4. Important Git Commands Related to Conflicts
+Command	Purpose
+git status	Check conflicted files
+git diff	See differences
+git diff --ours	See your branch's version
+git diff --theirs	See incoming branch's version
+git add .	Mark conflicts as resolved
+git merge --abort	Cancel an ongoing merge
+git log --oneline	Check commit history
+5. Different Types of Git Conflicts
+Conflict type	Explanation
+Merge conflict	Changes conflict while merging branches
+Pull conflict	Conflict occurs while pulling remote changes
+Rebase conflict	Conflict occurs while rebasing commits
+Delete/Modify conflict	One branch deletes a file while another modifies it
+Add/Add conflict	Both branches independently create a file with the same name
+6. How to Avoid Git Conflicts
+1. Always pull the latest changes before starting work.
+2. Communicate with teammates about files being modified.
+3. Commit your changes regularly.
+4. Avoid modifying the same lines of code simultaneously.
+5. Use separate branches for different features.
+Important interview question
+Q: What happens if you get a Git conflict during git pull?
+
+Answer: Git stops the automatic merge process and asks us to resolve the conflicting files manually. We need to check the conflicting files using git status, edit the files, remove conflict markers, stage the resolved files using git add, and complete the merge with git commit.
+
+Remember: A Git conflict is not a Git error. It is a situation where Git needs your decision about which changes to keep.
