@@ -87,3 +87,11 @@ Q: What happens if you get a Git conflict during git pull?
 Answer: Git stops the automatic merge process and asks us to resolve the conflicting files manually. We need to check the conflicting files using git status, edit the files, remove conflict markers, stage the resolved files using git add, and complete the merge with git commit.
 
 Remember: A Git conflict is not a Git error. It is a situation where Git needs your decision about which changes to keep.
+yjevfsV
+
+efsFe
+sfsef
+fsf
+
+EfsbfjbsFefSYEFJSFEFS
+
