@@ -87,3 +87,63 @@ Q: What happens if you get a Git conflict during git pull?
 Answer: Git stops the automatic merge process and asks us to resolve the conflicting files manually. We need to check the conflicting files using git status, edit the files, remove conflict markers, stage the resolved files using git add, and complete the merge with git commit.
 
 Remember: A Git conflict is not a Git error. It is a situation where Git needs your decision about which changes to keep.
+
+
+
+
+
+
+
+
+errors of git pull::
+
+When you try to use git pull from a different branch, different errors may occur depending on your local and remote branch configurations.
+1. Pulling a different branch
+For example:
+git pull origin develop
+If your current branch is main, Git pulls changes from the remote develop branch into your current local branch (main).
+2. Common errors
+Error 1: Uncommitted changes
+error: Your local changes to the following files would be overwritten by merge.
+Please commit your changes or stash them before you merge.
+Reason: You have modified files locally that conflict with incoming changes.
+
+Solution:
+git add .
+git commit -m "save changes"
+git pull origin develop
+Error 2: Merge conflicts
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+Reason: The same lines were modified in both branches.
+
+Solution: Resolve the conflicts manually, then:
+git add .
+git commit -m "Resolve merge conflicts"
+Error 3: Divergent branches
+hint: You have divergent branches and need to specify how to reconcile them.
+fatal: Need to specify how to reconcile divergent branches.
+Reason: Your local and remote branches have different commits, and Git doesn't know how you want to merge them.
+
+Solution (without rebase):
+git pull --no-rebase origin develop
+Error 4: Branch not found
+fatal: couldn't find remote ref develop
+Reason: The develop branch does not exist on the remote repository, or the branch name is incorrect.
+
+Solution:
+git branch -r
+This displays remote branches.
+3. Important: Understand this command
+git pull origin develop
+- origin = Remote repository.
+- develop = Remote branch.
+- Git fetches changes from develop and merges them into your current local branch.
+Remember: git pull origin branch_name does not automatically switch your current branch to that branch.
+
+To switch branches:
+git checkout develop
+git pull origin develop
+4. Check your current branch
+git branch
+The branch marked with * is your current branch.
